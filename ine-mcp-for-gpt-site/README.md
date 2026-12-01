@@ -26,20 +26,20 @@ El gateway es responsable de cumplir el contrato MCP vigente de ChatGPT Sites, r
 
 ## Prompt de ejemplo
 
-Abre un chat de ChatGPT o Codex con el Site que quieras usar y pega este prompt. Si el agente no puede leer GitHub directamente, abre o clona `mcps-for-gpt-site` y señala la carpeta `ine-mcp-for-gpt-site/` en el entorno de trabajo.
+Abre un chat de ChatGPT o Codex con el Site que ya actúe como gateway MCP y pega este prompt. Si el agente no puede leer GitHub directamente, abre o clona `mcps-for-gpt-site` y señala la carpeta `ine-mcp-for-gpt-site/` en el entorno de trabajo.
 
 ```text
-Quiero que este Site funcione como gateway MCP en ChatGPT Sites y que incluya la adaptación del MCP oficial del INE de https://github.com/AdrianAra/mcps-for-gpt-site/tree/main/ine-mcp-for-gpt-site.
+Quiero integrar en el gateway MCP que ya tiene este Site la adaptación del MCP oficial del INE de https://github.com/AdrianAra/mcps-for-gpt-site/tree/main/ine-mcp-for-gpt-site.
 
-Lee el README y NOTICE del repositorio y usa src/ine.js, src/ine-client.js y migrations/0001_ine_flow_state.sql como implementación de referencia. Integra el módulo INE en el registro MCP de este Site; conserva sus cinco herramientas, nombres, esquemas, validaciones y orden de llamada. No vuelvas a implementar la lógica del INE desde cero ni sustituyas sus consultas al API oficial por datos de ejemplo.
+Inspecciona primero la implementación, el registro de herramientas y las rutas actuales de `tools/list` y `tools/call`. Mantén el gateway, el endpoint MCP y la arquitectura existentes; integra el módulo INE en el registro actual y conserva sus cinco herramientas, nombres, esquemas, validaciones y orden de llamada. Usa el README y NOTICE del repositorio, y toma `src/ine.js`, `src/ine-client.js` y `migrations/0001_ine_flow_state.sql` como implementación de referencia. Mantén la lógica del INE y sus consultas al API oficial.
 
-Configura un binding D1 llamado DB y aplica la migración incluida. Pasa el env y la petición original de Sites a cada ejecutor para que el flujo se guarde en D1 y quede aislado por usuario autenticado. No guardes ese estado en variables globales del Worker.
+Asegura un binding D1 llamado `DB` y aplica la migración incluida. Pasa el `env` y la petición original de Sites a cada ejecutor para que el flujo se guarde en D1 y quede aislado por usuario autenticado. No guardes ese estado en variables globales del Worker.
 
-Adapta únicamente el pegamento necesario al contrato MCP vigente de Sites y a la estructura de este Site. Mantén las herramientas en solo lectura, la atribución al INE y los avisos EUPL-1.2. No copies identificadores de proyecto ni configuración ligada a otro Site.
+Adapta únicamente el pegamento necesario al contrato MCP vigente de Sites y a la estructura de este gateway. Mantén las herramientas en solo lectura, la atribución al INE y los avisos EUPL-1.2. No copies identificadores de proyecto ni configuración ligada a otro Site.
 
-Compila el Site y comprueba que tools/list devuelve las cinco herramientas del INE. Si el API del INE está disponible, prueba el flujo completo hasta obtener observaciones reales y comprueba que la respuesta incluye la fuente y el enlace oficial de la tabla. Si el API falla o devuelve datos incompletos, informa del error y deja la verificación de datos como pendiente; no declares que el flujo real funcionó.
+Compila el Site y comprueba que `tools/list` incluye las cinco herramientas del INE junto con las herramientas que ya publica este gateway. Si el API del INE está disponible, prueba el flujo completo hasta obtener observaciones reales y comprueba que la respuesta incluye la fuente y el enlace oficial de la tabla. Si el API falla o devuelve datos incompletos, informa del error y deja la verificación de datos como pendiente; no declares que el flujo real funcionó.
 
-Cuando termines, resume los cambios, la configuración D1 necesaria y el resultado de las comprobaciones. Déjame revisar el Site antes de publicarlo.
+Cuando termines, resume los cambios, la configuración D1 necesaria y el resultado de las comprobaciones. Déjame revisar los cambios antes de volver a publicar o actualizar el Site.
 ```
 
 ## Licencia y procedencia
