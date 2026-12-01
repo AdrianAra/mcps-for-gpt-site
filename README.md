@@ -10,4 +10,4 @@ Each integration lives in its own directory and keeps its implementation, setup 
 
 ## Licensing
 
-The repository root includes an MIT license. Individual integrations may have their own licensing terms. The INE MCP retains its EUPL-1.2 license and attribution in `ine-mcp-for-gpt-site/LICENSE` and `ine-mcp-for-gpt-site/NOTICE.md`.
+This repository is licensed under the European Union Public Licence (EUPL) version 1.2; see the root `LICENSE`. The INE MCP also retains its attribution and adaptation details in `ine-mcp-for-gpt-site/NOTICE.md`.
