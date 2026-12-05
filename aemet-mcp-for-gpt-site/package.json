@@ -1,0 +1,14 @@
+{
+  "name": "aemet-mcp-for-gpt-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/aemet.ts --bundle --platform=browser --target=es2022 --format=esm --outfile=dist/aemet.js",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "typescript": "5.9.3"
+  }
+}
