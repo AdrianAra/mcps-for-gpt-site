@@ -6,6 +6,7 @@ A collection of MCP servers designed to run on ChatGPT Sites and be integrated i
 
 - [INE MCP](./ine-mcp-for-gpt-site/README.md) — JavaScript/ESM adaptation of the official INE MCP with five read-only tools and D1-backed flow state.
 - [AEMET MCP](./aemet-mcp-for-gpt-site/README.md) — TypeScript integration for hourly and daily forecasts and official CAP weather warnings.
+- [Home Assistant MCP](./home-assistant-mcp-for-gpt-site/README.md) — tool reference for the private Site integration: state reads, batch queries, and device inventory; no device writes.
 
 Each integration lives in its own directory and keeps its implementation, setup instructions, and any required migrations.
 
